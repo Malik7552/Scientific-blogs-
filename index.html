@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدونة معلومات علمية / Scientific Blog</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #89f7fe, #66a6ff);
+      color: #333;
+      text-align: center;
+    }
+    header {
+      padding: 30px;
+      background: rgba(255,255,255,0.3);
+      backdrop-filter: blur(5px);
+    }
+    h1 {
+      margin: 0;
+      font-size: 2em;
+    }
+    .lang-switch {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      background-color: #fff;
+    }
+    .article {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 15px;
+      background: rgba(255,255,255,0.8);
+      border-radius: 10px;
+      text-align: justify;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="title">مدونة معلومات علمية / Scientific Blog</h1>
+    <button class="lang-switch" onclick="switchLang()">العربية / English</button>
+  </header>  <!-- مشغل الموسيقى -->  <audio controls autoplay loop style="width:300px; margin:20px;">
+    <source src="mw.mp3" type="audio/mpeg">
+    متصفحك لا يدعم تشغيل الموسيقى.
+  </audio>  <main id="main">
+    <!-- سيتم تحميل الـ 40 مقال هنا -->
+  </main>  <script>
+    let isArabic = true;
+
+    const articles = [
+      {ar: 'الكون: الكون هو كل شيء موجود من المادة والطاقة، ويحتوي على النجوم والكواكب والمجرات.', en: 'The Universe: The universe is everything that exists, including matter and energy, and contains stars, planets, and galaxies.'},
+      {ar: 'الحمض النووي: الحمض النووي هو الجزيء الذي يحمل المعلومات الوراثية لكل الكائنات الحية.', en: 'DNA: DNA is the molecule that carries genetic information for all living organisms.'},
+      {ar: 'الطاقة الشمسية: الطاقة الشمسية هي الطاقة المستمدة من الشمس، وتعتبر مصدر متجدد ونظيف للطاقة.', en: 'Solar Energy: Solar energy is the energy derived from the Sun and is considered a renewable and clean energy source.'},
+      {ar: 'المياه: المياه هي أساس الحياة لجميع الكائنات الحية، وتشكل معظم سطح الأرض.', en: 'Water: Water is essential for all living organisms and covers most of the Earth\'s surface.'},
+      {ar: 'الطاقة النووية: الطاقة النووية مصدر قوي للطاقة يتم الحصول عليها من الانشطار النووي.', en: 'Nuclear Energy: Nuclear energy is a powerful source of energy obtained from nuclear fission.'},
+      {ar: 'المغناطيسية: المغناطيسية هي ظاهرة فيزيائية تنتج عن حركة الشحنات الكهربائية.', en: 'Magnetism: Magnetism is a physical phenomenon produced by the motion of electric charges.'},
+      {ar: 'الذكاء الاصطناعي: الذكاء الاصطناعي هو محاكاة الذكاء البشري بواسطة الأجهزة والبرامج.', en: 'Artificial Intelligence: Artificial Intelligence is the simulation of human intelligence by machines and software.'},
+      {ar: 'التغير المناخي: التغير المناخي هو تغير طويل المدى في أنماط الطقس على الأرض.', en: 'Climate Change: Climate change is a long-term alteration in Earth\'s weather patterns.'},
+      {ar: 'الفضاء الخارجي: الفضاء الخارجي هو الفراغ الذي يقع خارج الغلاف الجوي للأرض.', en: 'Outer Space: Outer space is the void beyond Earth\'s atmosphere.'},
+      {ar: 'التكنولوجيا الحيوية: التكنولوجيا الحيوية تستخدم الكائنات الحية أو أجزائها لتطوير منتجات مفيدة.', en: 'Biotechnology: Biotechnology uses living organisms or their parts to develop useful products.'},
+      {ar: 'الفيزياء الكمية: الفيزياء الكمية تدرس سلوك الجسيمات الصغيرة على المستوى الذري ودون الذري.', en: 'Quantum Physics: Quantum physics studies the behavior of small particles at atomic and subatomic levels.'},
+      {ar: 'الروبوتات: الروبوتات آلات قادرة على تنفيذ مهام محددة تلقائياً.', en: 'Robotics: Robotics involves machines capable of performing specific tasks automatically.'},
+      {ar: 'الأحياء البحرية: الأحياء البحرية تدرس الكائنات الحية في المحيطات والبحار.', en: 'Marine Biology: Marine biology studies living organisms in oceans and seas.'},
+      {ar: 'الهندسة الوراثية: الهندسة الوراثية تعديل الحمض النووي للكائنات الحية لتحقيق أهداف معينة.', en: 'Genetic Engineering: Genetic engineering involves modifying the DNA of organisms to achieve specific goals.'},
+      {ar: 'الفضاء والزمن: الفضاء والزمن مرتبطان في نظرية النسبية لآينشتاين.', en: 'Space and Time: Space and time are interconnected in Einstein\'s theory of relativity.'},
+      {ar: 'المواد النانوية: المواد النانوية مواد بحجم الذرات والجزيئات، لها خصائص فريدة.', en: 'Nanomaterials: Nanomaterials are materials at the scale of atoms and molecules, with unique properties.'},
+      {ar: 'الطاقة المتجددة: الطاقة المتجددة تأتي من مصادر طبيعية مستمرة مثل الشمس والرياح.', en: 'Renewable Energy: Renewable energy comes from continuous natural sources like the sun and wind.'},
+      {ar: 'علم الأعصاب: علم الأعصاب يدرس الجهاز العصبي ووظائف الدماغ.', en: 'Neuroscience: Neuroscience studies the nervous system and brain functions.'},
+      {ar: 'الكيمياء: الكيمياء دراسة المادة وتفاعلاتها المختلفة.', en: 'Chemistry: Chemistry is the study of matter and its various reactions.'},
+      {ar: 'علم الفلك: علم الفلك يدرس الأجرام السماوية والظواهر الكونية.', en: 'Astronomy: Astronomy studies celestial bodies and cosmic phenomena.'},
+      {ar: 'البيئة: البيئة تشمل كل ما يحيط بالكائنات الحية ويؤثر عليها.', en: 'Environment: The environment encompasses everything surrounding living organisms and affects them.'},
+      {ar: 'التكنولوجيا الفضائية: التكنولوجيا الفضائية تستخدم لاستكشاف الفضاء وتطوير الأقمار الصناعية.', en: 'Space Technology: Space technology is used for space exploration and satellite development.'},
+      {ar: 'الفيزياء الحرارية: الفيزياء الحرارية تدرس الحرارة وانتقال الطاقة.', en: 'Thermodynamics: Thermodynamics studies heat and energy transfer.'},
+      {ar: 'علم النبات: علم النبات يدرس النباتات ووظائفها.', en: 'Botany: Botany studies plants and their functions.'},
+      {ar: 'علم الحيوان: علم الحيوان يدرس الحيوانات وسلوكها.', en: 'Zoology: Zoology studies animals and their behavior.'},
+      {ar: 'الهندسة الميكانيكية: الهندسة الميكانيكية تختص بالآلات والحركة والطاقة.', en: 'Mechanical Engineering: Mechanical engineering focuses on machines, motion, and energy.'},
+      {ar: 'الهندسة الكهربائية: الهندسة الكهربائية تختص بالكهرباء والإلكترونيات.', en: 'Electrical Engineering: Electrical engineering focuses on electricity and electronics.'},
+      {ar: 'الجيولوجيا: الجيولوجيا دراسة الأرض وتكوينها.', en: 'Geology: Geology is the study of Earth and its composition.'},
+      {ar: 'الفيزياء الذرية: الفيزياء الذرية تدرس الذرات وبنيتها.', en: 'Atomic Physics: Atomic physics studies atoms and their structure.'},
+      {ar: 'علم المناخ: علم المناخ يدرس الطقس والمناخ على الأرض.', en: 'Climatology: Climatology studies Earth\'s weather and climate.'},
+      {ar: 'علم المحيطات: علم المحيطات يدرس المحيطات وظواهرها.', en: 'Oceanography: Oceanography studies oceans and their phenomena.'},
+      {ar: 'علم النفس: علم النفس يدرس العقل والسلوك البشري.', en: 'Psychology: Psychology studies the mind and human behavior.'},
+      {ar: 'الفيزياء الكلاسيكية: الفيزياء الكلاسيكية تدرس حركة الأجسام والقوى المؤثرة عليها.', en: 'Classical Physics: Classical physics studies motion and forces acting on objects.'},
+      {ar: 'الرياضيات: الرياضيات هي دراسة الأعداد والهندسة والحسابات.', en: 'Mathematics: Mathematics is the study of numbers, geometry, and calculations.'},
+      {ar: 'علم المواد: علم المواد يدرس خواص المواد واستخداماتها.', en: 'Materials Science: Materials science studies properties and applications of materials.'},
+      {ar: 'الفلك الرصدي: الفلك الرصدي يركز على ملاحظة الأجرام السماوية.', en: 'Observational Astronomy: Observational astronomy focuses on observing celestial bodies.'},
+      {ar: 'الهندسة الكيميائية: الهندسة الكيميائية تختص بتصميم العمليات الكيميائية.', en: 'Chemical Engineering: Chemical engineering focuses on designing chemical processes.'},
+      {ar: 'علم البيئة: علم البيئة يدرس تفاعل الكائنات الحية مع بيئتها.', en: 'Ecology: Ecology studies interactions between organisms and their environment.'},
+      {ar: 'الفيزياء النووية: الفيزياء النووية تدرس النواة الذرية والتفاعلات النووية.', en: 'Nuclear Physics: Nuclear physics studies atomic nuclei and nuclear reactions.'},
+      {ar: 'الذكاء الاصطناعي المتقدم: الذكاء الاصطناعي المتقدم يشمل تعلم الآلة والتعلم العميق.', en: 'Advanced AI: Advanced AI includes machine learning and deep learning.'},
+      {ar: 'تكنولوجيا المعلومات: تكنولوجيا المعلومات تشمل نظم الحاسوب والبرمجيات.', en: 'Information Technology: IT includes computer systems and software.'},
+      {ar: 'الفيزياء النظرية: الفيزياء النظرية تدرس النماذج والنظريات لتفسير الظواهر.', en: 'Theoretical Physics: Theoretical physics studies models and theories to explain phenomena.'},
+      {ar: 'علم الفيروسات: علم الفيروسات يدرس الفيروسات وأمراضها.', en: 'Virology: Virology studies viruses and their diseases.'},
+      {ar: 'علم البصريات: علم البصريات يدرس الضوء وسلوكاته.', en: 'Optics: Optics studies light and its behaviors.'}
+    ];
+
+    const main = document.getElementById('main');
+
+    function renderArticles(){
+      main.innerHTML = '';
+      articles.forEach(article => {
+        const div = document.createElement('div');
+        div.className = 'article';
+        div.textContent = isArabic ? article.ar : article.en;
+        main.appendChild(div);
+      });
+    }
+
+    function switchLang(){
+      isArabic = !isArabic;
+      document.getElementById('title').textContent = isArabic ? 'مدونة معلومات علمية / Scientific Blog' : 'Scientific Blog / مدونة معلومات علمية';
+      renderArticles();
+    }
+
+    renderArticles();
+  </script></body>
+</html>
